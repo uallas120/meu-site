@@ -1,51 +1,67 @@
 const menuToggle = document.getElementById("menuToggle");
 const quickLinks = document.getElementById("quickLinks");
 const toast = document.getElementById("toast");
+const year = document.getElementById("year");
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = quickLinks.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
-});
+const WHATSAPP_LINK = "https://wa.me/qr/QWMOE57TSJV5I1?s=v";
 
-quickLinks.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    quickLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
+if (year) year.textContent = new Date().getFullYear();
+
+function setMenu(open) {
+  if (!menuToggle || !quickLinks) return;
+  quickLinks.classList.toggle("open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+}
+
+if (menuToggle && quickLinks) {
+  menuToggle.addEventListener("click", () => {
+    setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
   });
-});
 
-document.getElementById("year").textContent = new Date().getFullYear();
+  quickLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => setMenu(false));
+  });
 
-// Mensagens demonstrativas. O link QR fornecido não permite anexar texto pré-preenchido.
-// Quando houver um número no formato internacional, basta configurar WHATSAPP_PHONE.
-const WHATSAPP_QR = "https://wa.me/qr/QWMOE57TSJV5I1?s=v";
-const WHATSAPP_PHONE = ""; // Exemplo: 5511999999999 (DDI + DDD + número, somente dígitos)
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
 
-document.querySelectorAll(".service-contact").forEach(link => {
-  const service = link.dataset.service;
-  const message = `Olá! Tenho interesse no serviço de ${service} da Uali Tech. Gostaria de saber mais.`;
-  if (WHATSAPP_PHONE) {
-    link.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
-    link.target = "_blank";
-    link.rel = "noopener";
-  } else {
-    link.href = WHATSAPP_QR;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.addEventListener("click", () => {
-      // Mantém o link QR funcional e deixa a mensagem pronta para copiar.
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(message).then(() => showToast("Mensagem de exemplo copiada. Cole-a na conversa do WhatsApp."));
-      } else {
-        showToast("Ao abrir o WhatsApp, envie uma mensagem sobre: " + service);
-      }
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".quick-menu")) setMenu(false);
+  });
+}
+
+const sections = [...document.querySelectorAll("main section[id]")];
+const menuLinks = [...document.querySelectorAll(".quick-links a")];
+
+if ("IntersectionObserver" in window && sections.length) {
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.find(entry => entry.isIntersecting);
+    if (!visible) return;
+    menuLinks.forEach(link => {
+      const current = link.getAttribute("href") === `#${visible.target.id}`;
+      if (current) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
     });
-  }
+  }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+  sections.forEach(section => observer.observe(section));
+}
+
+// Links de WhatsApp usam o QR configurado pelo usuário.
+document.querySelectorAll(".service-contact").forEach(link => {
+  link.href = WHATSAPP_LINK;
+  link.target = "_blank";
+  link.rel = "noopener";
 });
 
 function showToast(message) {
+  if (!toast) return;
   toast.textContent = message;
   toast.classList.add("show");
-  window.setTimeout(() => toast.classList.remove("show"), 3200);
+  window.clearTimeout(showToast.timer);
+  showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 3200);
 }
