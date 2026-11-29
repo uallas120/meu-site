@@ -14,6 +14,10 @@ https://wa.me/qr/QWMOE57TSJV5I1?s=v
 
 Quando quiser usar uma mensagem pré-preenchida diretamente, altere `WHATSAPP_LINK` em `js/main.js` para `https://wa.me/55DDDNUMERO?text=Sua%20mensagem`.
 
+## Imagens e vídeos
+
+Use `assets/images/` para imagens e `assets/videos/` para vídeos. Os exemplos de formatos, acessibilidade e otimização estão nos respectivos arquivos `README.md`. A classe `media-frame` em `css/tech-enhancements.css` mantém imagens e vídeos responsivos; não é necessário instalar dependências adicionais.
+
 ## Executar localmente
 
 Abra `index.html` no navegador ou publique a pasta em um repositório GitHub com Pages habilitado em **Settings → Pages → Deploy from a branch → main → /(root)**.
