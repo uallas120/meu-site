@@ -65,3 +65,44 @@ function showToast(message) {
   window.clearTimeout(showToast.timer);
   showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 3200);
 }
+
+// Identidade visual e aprimoramentos da apresentação.
+if (!document.querySelector('link[href="css/tech-enhancements.css"]')) {
+  const enhancementStyles = document.createElement("link");
+  enhancementStyles.rel = "stylesheet";
+  enhancementStyles.href = "css/tech-enhancements.css";
+  document.head.appendChild(enhancementStyles);
+}
+
+const oldName = "Ala Silva Santos";
+const name = "Uallas Silva Santos";
+
+function replaceTextContent(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    node.nodeValue = node.nodeValue.replaceAll(oldName, name);
+    node.nodeValue = node.nodeValue.replace(/\bAla\b/g, "Uallas");
+  });
+}
+
+replaceTextContent(document.body);
+document.title = "Uallas Silva Santos | Desenvolvedor";
+document.querySelector('meta[name="description"]')?.setAttribute("content", "Portfólio de Uallas Silva Santos, desenvolvedor de sistemas, aplicações web e soluções digitais.");
+document.querySelector('meta[property="og:title"]')?.setAttribute("content", "Uallas Silva Santos | Desenvolvedor");
+document.querySelector('meta[property="og:description"]')?.setAttribute("content", "Conheça projetos, habilidades e soluções digitais desenvolvidas por Uallas Silva Santos.");
+
+const heroTitle = document.querySelector(".hero h1");
+if (heroTitle) heroTitle.innerHTML = "Olá, eu sou Uallas.<br><em>Transformo ideias em soluções.</em>";
+
+const artCore = document.querySelector(".art-core");
+if (artCore) {
+  const initials = artCore.querySelector("span");
+  const fullName = artCore.querySelector("small");
+  if (initials) initials.textContent = "US";
+  if (fullName) fullName.textContent = "UALLAS SILVA SANTOS";
+}
+
+const brand = document.querySelector(".topbar .brand");
+if (brand) brand.setAttribute("aria-label", "Uallas Silva Santos, início");
