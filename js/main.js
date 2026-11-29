@@ -106,3 +106,40 @@ if (artCore) {
 
 const brand = document.querySelector(".topbar .brand");
 if (brand) brand.setAttribute("aria-label", "Uallas Silva Santos, início");
+
+// Movimentos ilustrativos: entrada suave, destaque ao passar e paralaxe leve.
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const motionTargets = document.querySelectorAll(".section-heading, .intro-text, .timeline, .project-grid, .repo-grid, .testimonial-grid");
+
+if (!prefersReducedMotion.matches && "IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8%" });
+
+  motionTargets.forEach(target => revealObserver.observe(target));
+} else {
+  motionTargets.forEach(target => target.classList.add("is-visible"));
+}
+
+const heroArt = document.querySelector(".hero-art");
+if (heroArt && !prefersReducedMotion.matches && window.matchMedia("(pointer:fine)").matches) {
+  heroArt.addEventListener("pointermove", event => {
+    const rect = heroArt.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    heroArt.style.setProperty("--pointer-x", `${x * 10}px`);
+    heroArt.style.setProperty("--pointer-y", `${y * 10}px`);
+    const core = heroArt.querySelector(".art-core");
+    if (core) core.style.transform = `translate3d(${x * 8}px, ${y * 8}px, 0)`;
+  });
+
+  heroArt.addEventListener("pointerleave", () => {
+    const core = heroArt.querySelector(".art-core");
+    if (core) core.style.transform = "translate3d(0,0,0)";
+  });
+}

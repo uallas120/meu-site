@@ -28,3 +28,25 @@ h1{max-width:850px;font-size:clamp(3.1rem,6.2vw,6.4rem)}
 @media(max-width:820px){.topbar{height:68px}.identity{display:none}.section{padding:76px 24px}.hero{min-height:auto;grid-template-columns:1fr;gap:24px;padding-top:52px}.hero-art{height:390px;min-height:390px;width:100%}.intro-section,.timeline-section{grid-template-columns:1fr}.intro-text{border-left:0;border-top:1px solid var(--line);padding:30px 0 0}.profile-stats{grid-template-columns:repeat(3,1fr)}.profile-stats div{padding-inline:12px}.skills-grid,.project-grid,.repo-grid,.testimonial-grid{grid-template-columns:1fr}.project-card{min-height:0}.ticker-wrap{padding-inline:24px}.ticker-label{flex-basis:105px}.contact-band{width:calc(100% - 48px);padding:48px 24px}.footer{padding:28px 24px}.quick-menu{right:14px!important;bottom:14px!important}.whatsapp-float{left:14px!important;bottom:14px!important}.float-label{display:none}.whatsapp-float{width:48px;height:48px!important;padding:0!important}.wa-icon{width:48px!important;height:48px!important}}
 @media(max-width:520px){h1{font-size:clamp(2.55rem,13vw,4rem)}h2{font-size:2.25rem}.hero-actions{display:grid}.hero-actions .btn{justify-content:center;width:100%}.hero-art{height:330px;min-height:330px}.art-core{width:120px;height:120px}.chip-one{left:12%!important}.chip-three{right:8%!important}.profile-stats{gap:8px}.profile-stats strong{font-size:1.55rem}.profile-stats span{font-size:.68rem}.profile-stats div{padding-inline:8px}.project-info{padding:24px}.menu-word{display:none}.menu-toggle{width:48px!important;padding:0!important;justify-content:center!important}.footer-name{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:.01ms!important}}
+
+/* Movimentos ilustrativos tecnológicos */
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes orbitSpinReverse{to{transform:rotate(-360deg)}}
+@keyframes corePulse{0%,100%{box-shadow:0 0 38px rgba(53,201,135,.12),inset 0 0 28px rgba(53,201,135,.05)}50%{box-shadow:0 0 68px rgba(53,201,135,.24),inset 0 0 38px rgba(53,201,135,.09)}}
+@keyframes chipFloatA{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(8px,-10px,0)}}
+@keyframes chipFloatB{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-9px,-7px,0)}}
+@keyframes borderScan{0%{opacity:.18;transform:translateY(-16px)}50%{opacity:.5}100%{opacity:.18;transform:translateY(16px)}}
+@keyframes cardRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scanLine{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+
+.hero-art{overflow:hidden}.hero-art .orbit-one{animation:orbitSpin 24s linear infinite}.hero-art .orbit-two{animation:orbitSpinReverse 17s linear infinite}.hero-art .art-core{animation:corePulse 4s ease-in-out infinite}.hero-art .chip-one{animation:chipFloatA 5.5s ease-in-out infinite}.hero-art .chip-two{animation:chipFloatB 6.2s ease-in-out infinite}.hero-art .chip-three{animation:chipFloatA 4.8s ease-in-out infinite}.hero-art::after{animation:borderScan 5s ease-in-out infinite}.hero-art::before{animation:cardRise 1.2s ease-out both}
+
+.project-visual{position:relative;overflow:hidden}.project-visual::before{animation:borderScan 7s ease-in-out infinite}.project-visual::after{animation:corePulse 4s ease-in-out infinite}.project-visual .mini-ui i,.project-visual .mini-ui b{transition:.35s ease}.project-card:hover .mini-ui i{transform:translateX(5px)}.project-card:hover .mini-ui b{transform:rotate(90deg)}
+
+.skill-group,.repo-card,.testimonial-card,.timeline-item{transition:border-color .3s ease,transform .3s ease,background .3s ease}.skill-group:hover,.repo-card:hover,.testimonial-card:hover{transform:translateY(-6px);border-color:rgba(53,201,135,.38)}
+
+.section-heading,.intro-text,.timeline,.project-grid,.repo-grid,.testimonial-grid{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}.section-heading.is-visible,.intro-text.is-visible,.timeline.is-visible,.project-grid.is-visible,.repo-grid.is-visible,.testimonial-grid.is-visible{opacity:1;transform:translateY(0)}
+
+.ticker-track{will-change:transform}.pulse{animation:corePulse 2.2s ease-in-out infinite}.menu-toggle,.whatsapp-float{transition:transform .25s ease,box-shadow .25s ease}.menu-toggle:hover,.whatsapp-float:hover{transform:translateY(-4px)}
+
+@media(prefers-reduced-motion:reduce){.hero-art *,.hero-art::before,.hero-art::after,.project-visual::before,.project-visual::after,.pulse{animation:none!important}.section-heading,.intro-text,.timeline,.project-grid,.repo-grid,.testimonial-grid{opacity:1!important;transform:none!important}}
